@@ -42,7 +42,7 @@ Screenshots will be added here as the interface develops.
 Clone the repository:
 
 ```bash
-git clone git@github.com:porialinux/systemmanitor.git
+git clone https://github.com/porialinux/systemmanitor.git
 cd systemmanitor
 ```
 
