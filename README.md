@@ -1,97 +1,56 @@
-# SystemInformation
+# systemmanitor
 
-**A modern, cross-platform system information dashboard built with Python and PySide6.**
+A modern cross-platform desktop system monitor built with Python, PySide6 and psutil.
 
-SystemInformation is a desktop application designed to present system and hardware information through a clean graphical interface. The goal is to make essential system statistics easy to explore without relying entirely on terminal commands.
+## v0.2.0 Phase 1
 
-> **Development status:** Early development. Features and platform support may change as the project evolves.
+This phase introduces a modular foundation and moves system sampling out of the GUI thread.
 
-## Features
+### Current features
+- Live CPU, memory and swap usage
+- CPU and memory history sparklines
+- CPU core counts and frequency
+- Temperature sensors when exposed by the OS
+- Mounted filesystem usage and disk I/O counters
+- Network interface addresses and aggregate traffic speed
+- Process list with search, CPU and memory information
+- Battery status where supported
+- System and runtime information
+- Reserved integrated Benchmark page for the next phase
 
-* **Overview** — A central dashboard for essential system statistics.
-* **CPU & Memory** — Monitor processor and memory usage.
-* **Storage** — Explore disk and filesystem information.
-* **Network** — Inspect network interfaces and traffic statistics.
-* **Processes** — Browse running processes.
-* **System Details** — View operating system, kernel, Python and uptime information.
-* **Hardware Information** — Display available hardware details.
-* **Dark Interface** — A dark desktop UI with a green accent theme.
+### Requirements
+- Python 3.10+
+- PySide6
+- psutil
 
-Feature availability depends on the operating system and the information exposed by the system.
-
-## Screenshots
-
-Screenshots will be added here as the interface develops.
-
-## Technology Stack
-
-* Python
-* PySide6 / Qt for Python
-* psutil
-* PyInstaller for executable packaging
-
-## Requirements
-
-* Python 3.12 or newer, subject to dependency compatibility
-* PySide6
-* psutil
-* Additional system utilities may be needed for certain hardware details on Linux
-
-## Run from Source
-
-Clone the repository:
+## Run
 
 ```bash
+<<<<<<< HEAD
 git clone https://github.com/porialinux/systemmanitor.git
 cd systemmanitor
+=======
+python -m venv .venv
+source .venv/bin/activate       # Linux / macOS
+# .venv\\Scripts\\activate      # Windows
+python -m pip install -r requirements.txt
+python main.py
+>>>>>>> d6b3882 (add folder and clean file)
 ```
 
-Install the Python dependencies:
+## Tests
 
 ```bash
-python -m pip install PySide6 psutil
+python -m pip install pytest
+pytest
 ```
 
-Run the application:
+## Platform notes
+Generic telemetry uses psutil. Hardware-specific GPU metrics are intentionally not fabricated: platform adapters will be added incrementally for NVIDIA, AMD and Apple hardware. Some sensors and process details depend on operating-system permissions and driver support.
 
-```bash
-python app.py
-```
-
-If your system uses an externally managed Python environment, create a virtual environment before installing dependencies.
-
-## Build
-
-Executable packaging is under development.
-
-PyInstaller can be used to package the application for the operating system on which the build is performed. Platform-specific testing and packaging configuration are still required for reliable releases.
-
-## Cross-Platform Roadmap
-
-* [ ] Initial Python application
-* [ ] Graphical interface with PySide6
-* [ ] Improve hardware detection across platforms
-* [ ] Linux AppImage release
-* [ ] Windows executable release
-* [ ] macOS application release
-* [ ] Automated builds with GitHub Actions
-* [ ] Screenshots and release documentation
-
-## Contributing
-
-Contributions, bug reports and feature suggestions are welcome.
-
-When reporting a bug, include:
-
-* Your operating system and version
-* Your Python version
-* Steps to reproduce the issue
-* Relevant error messages
-
-## License
-
-A license has not been selected yet. Licensing information will be added once the project license is chosen.
-
----
-
-**SystemInformation** — System details, clearly presented.
+## Roadmap
+- Phase 1: Modular architecture and monitoring worker
+- Phase 2: Platform-specific GPU telemetry and richer monitoring
+- Phase 3: Integrated benchmark suite
+- Phase 4: UI polish, reports and settings
+- Phase 5: Linux, Windows and macOS packaging and CI
