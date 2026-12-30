@@ -26,16 +26,13 @@ This phase introduces a modular foundation and moves system sampling out of the 
 ## Run
 
 ```bash
-<<<<<<< HEAD
 git clone https://github.com/porialinux/systemmanitor.git
 cd systemmanitor
-=======
 python -m venv .venv
 source .venv/bin/activate       # Linux / macOS
-# .venv\\Scripts\\activate      # Windows
+# .venv\Scripts\activate      # Windows
 python -m pip install -r requirements.txt
 python main.py
->>>>>>> d6b3882 (add folder and clean file)
 ```
 
 ## Tests
@@ -54,3 +51,6 @@ Generic telemetry uses psutil. Hardware-specific GPU metrics are intentionally n
 - Phase 3: Integrated benchmark suite
 - Phase 4: UI polish, reports and settings
 - Phase 5: Linux, Windows and macOS packaging and CI
+
+## License
+MIT — see [LICENSE](LICENSE).
